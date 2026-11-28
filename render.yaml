@@ -1,0 +1,19 @@
+# Blueprint do Render: Dashboard → New → Blueprint → escolha este repositório.
+services:
+  - type: web
+    name: smart40-broker
+    runtime: node
+    plan: free
+    region: virginia
+    branch: main
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /health
+    # Publica só depois que o workflow "ci" passa no commit
+    autoDeployTrigger: checksPass
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      # Lista de tokens aceitos, separados por vírgula. Pedida na criação do Blueprint; não fica no repositório.
+      - key: TOKENS
+        sync: false
